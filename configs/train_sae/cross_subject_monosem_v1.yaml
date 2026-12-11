@@ -1,0 +1,52 @@
+experiment:
+  name: "SAE_CrossSubject_MonoSem_v1"
+  project: "INL-SAE"
+  type: "cross-subject"             
+  train_version: "v1"
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints"
+  subject_prefix: "EC"
+  split_type: "N-2-1-1"               
+  
+  # The Manager will download/process all 12, but the Loader will strictly group them:
+  train_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  val_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  test_subjects: []
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+base_model:
+  pretrained_path: "./pretrained_models/labram-base.pth"
+  source_exp_name: "LaBraM_CrossSubject" 
+  layer_to_extract: 11               
+  batch_size: 128                   
+
+sae_architecture:
+  model_type: "HardRoutedPartition" 
+  expansion_factor: 4               
+  top_k_final: 32                   
+  noise_scale: 0.1
+  # Hard-Routed specific params
+  k_sub: 4
+  k_univ: 28
+  num_subject_dims: 400
+  lambda_penalty: 0.01
+  init_vector: "Kaiming"  #"hypersphere" , "sample", "Kaiming"       
+
+
+hyperparameters:
+  batch_size: 4096                  # High batch size optimized for SAE WeightedRandomSampler
+  accumulate_grad_batches: 1        
+  learning_rate: 0.001              
+  max_lr: 0.0001                    
+  epochs: 50                       
+  epochs_warmup: 0
+  early_stop_patience: 10            
+
+hardware:
+  device: "cuda"
+  num_workers: 4
+  accelerator: "gpu"
+  devices: [0]
+  pin_memory: true

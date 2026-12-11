@@ -1,0 +1,31 @@
+experiment:
+  name: "Eval_CrossSubject_MonoSem_v1"
+  project: "INL-SAE"
+  type: "cross-subject"
+  dataset_type: "test"
+  eval_samples: 4096
+  train_version: "v1"       # Target the hard-routed penalty version
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints"
+  subject_prefix: "EC"
+  split_type: "N-2-1-1"
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+base_model:
+  pretrained_path: "./pretrained_models/labram-base.pth"
+  source_exp_name: "LaBraM_CrossSubject"
+  layer_to_extract: 11
+  batch_size: 128
+
+sae_architecture:
+  source_exp_name: "SAE_CrossSubject_MonoSem_v1"
+  model_type: "HardRoutedPartition"
+  expansion_factor: 4
+  k_sub: 4
+  k_univ: 28
+  num_subject_dims: 400
+
+hardware:
+  device: "cuda"

@@ -1,0 +1,29 @@
+experiment:
+  name: "SHAP_Analysis"
+  project: "INL-SAE"
+  type: "cross-subject"             # Options: "intra-subject" or "cross-subject"
+  dataset_type: "val"               # Data split to evaluate on
+  group_threshold: 0.15             # Cumulative impact threshold
+  eval_samples: 5                   # Number of samples to pass into SHAP (replaces the hardcoded [:5])
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints" 
+  split_type: "N-1-1"               
+  subject_prefix: "EC"
+  subjects: []                      # Leave empty to auto-scan
+
+base_model:
+  source_exp_name: "LaBraM_base_200_AJILE12" 
+  layer_to_extract: 11
+  batch_size: 128
+
+sae_architecture:
+  source_exp_name: "Cross_Subject_SAE" # Folder holding the trained SAEs
+  model_type: "AnthropicTopK"
+  expansion_factor: 4
+  top_k_final: 32
+
+hardware:
+  device: "cuda"
+  num_workers: 4

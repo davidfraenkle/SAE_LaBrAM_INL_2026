@@ -1,0 +1,26 @@
+experiment:
+  name: "Leiden_Clustering"
+  project: "INL-SAE"
+  force_rerun: true                 # Overwrite existing matrices
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints" 
+  subject_prefix: "EC"
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+clustering:
+  activation_threshold: 0.01        # Sparsity cutoff for initial activation
+  adj_threshold: 0.05               # Edge cutoff for the Neuron x Neuron adjacency graph
+  resolution_parameter: 0.05        # Controls community size in Leiden (higher = more clusters)
+
+base_model:
+  layer_to_extract: 11
+
+sae_architecture:
+  train_type: "monosem-cross-subject"
+  train_version: "1-10_c64_p0.1"
+  top_k_final: 32
+
+hardware:
+  device: "cpu"                     # Leidenalg relies on CPU processing

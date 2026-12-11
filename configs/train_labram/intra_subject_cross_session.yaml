@@ -1,0 +1,38 @@
+experiment:
+  # Renamed from LinearProbe to reflect that the backbone is now actively learning
+  name: "LaBraM_IntraSubject" 
+  project: "INL-SAE"
+  type: "cross-session"             
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints"
+  subject_prefix: "EC"
+  
+  # The Gatekeeper: The orchestrator will loop through these sequentially.
+  # (Change this to [1] if you strictly only want to test on EC01 right now).
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  
+  split_type: "N-2-1-1"
+  
+  # --- MANUAL OVERRIDE ---
+  # If you ever want to force specific sessions for a single subject, uncomment 
+  # these lines. (Note: this overrides the split_type logic above).
+  # train_sessions: ["01", "02", "03", "04"]
+  # val_sessions: ["05"]
+  # test_sessions: ["06"]
+
+base_model:
+  pretrained_path: "./pretrained_models/labram-base.pth"
+
+hyperparameters:
+  batch_size: 64                   # Restored to your old setup for rapid weight updates
+  accumulate_grad_batches: 1       # No accumulation needed for a single subject
+  max_epochs: 30                   # Restored to your old setup
+  max_lr: 0.0001                   # Safe learning rate for Full Fine-Tuning
+
+hardware:
+  device: "cuda"
+  num_workers: 4
+  accelerator: "gpu"
+  devices: [0]

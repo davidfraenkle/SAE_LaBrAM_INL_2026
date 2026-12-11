@@ -1,0 +1,46 @@
+experiment:
+  name: "Steering_CAA_MonoSem_dir0"
+  project: "INL-SAE"
+  type: "cross-subject"              
+  train_version: "v1"       
+  steering_type: "triplet_mode_a"    # Test "triplet_mode_a" or "triplet_mode_b"
+  dataset_type: "test"               
+  time_aggregation: "mean"           
+  alphas: [0.5, 1.0, 2.0, 3.0]       
+
+steering_params:
+  target_dim: 0
+  source_exp_name: "CAA_Steering_Vectors" 
+  topk_neurons: 16
+  direction: "abs"                   
+  correlations_exp_name: "Neuron_Correlations"
+  p_filter: 0.05
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints" 
+  subject_prefix: "EC"
+  split_type: "N-2-1-1"              # Standardized Chronological Math
+  train_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  val_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  test_subjects: [11,12]
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+base_model:
+  pretrained_path: "./pretrained_models/labram-base.pth"
+  source_exp_name: "LaBraM_CrossSubject" 
+  layer_to_extract: 11
+  batch_size: 256
+
+sae_architecture:
+  source_exp_name: "SAE_CrossSubject_MonoSem_v1"
+  model_type: "HardRoutedPartition"  
+  expansion_factor: 4
+  k_sub: 4
+  k_univ: 28
+  num_subject_dims: 400              
+
+hardware:
+  device: "cuda"
+  num_workers: 4
+  pin_memory: true

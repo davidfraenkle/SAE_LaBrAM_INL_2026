@@ -1,0 +1,43 @@
+experiment:
+  name: "SAE_IntraSubject"
+  project: "INL-SAE"
+  type: "cross-session"             
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints"
+  subject_prefix: "EC"
+  split_type: "N-2-1-1"             
+  
+  # The Gatekeeper: The orchestrator will loop through these sequentially,
+  # extracting and training 12 entirely separate SAEs.
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+base_model:
+  pretrained_path: "./pretrained_models/labram-base.pth"
+  source_exp_name: "LaBraM_IntraSubject"
+  layer_to_extract: 3               
+  batch_size: 128                   
+
+sae_architecture:
+  model_type: "AnthropicTopK"       
+  expansion_factor: 4               
+  top_k_final: 32                   
+  noise_scale: 0.1
+
+hyperparameters:
+  # Restored to the rapid-convergence "Blue Curve" settings
+  batch_size: 64                    
+  accumulate_grad_batches: 1        
+  learning_rate: 0.001              
+  max_lr: 0.0001                    
+  max_epochs: 30                    
+  epochs: 20                       
+  early_stop_patience: 3            
+
+hardware:
+  device: "cuda"
+  num_workers: 4
+  accelerator: "gpu"
+  devices: [0]
+  pin_memory: true

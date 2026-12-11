@@ -1,0 +1,46 @@
+experiment:
+  name: "Steering_CAA_NoisyScrub_v1.3"
+  project: "INL-SAE"
+  type: "cross-subject"              
+  train_version: "v1"       
+  steering_type: "noisy_scrubbing"   # Triggers the variance-targeted hook
+  dataset_type: "test"               
+  time_aggregation: "mean"           
+  alphas: [0.0, 0.25, 0.5, 0.75, 1.0] # 0.0=Baseline, 1.0=Full suppression of the 170 neurons
+
+steering_params:
+  target_dim: 0                      # Ignored
+  source_exp_name: "CAA_NoisyScrub_Vectors_v1.3" 
+  topk_neurons: 16
+  direction: "abs"                   
+  correlations_exp_name: "Neuron_Correlations"
+  p_filter: 0.05
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints" 
+  subject_prefix: "EC"
+  split_type: "N-2-1-1"              
+  train_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  val_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  test_subjects: [11, 12]            # Unseen cohort
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+base_model:
+  pretrained_path: "./pretrained_models/labram-base.pth"
+  source_exp_name: "LaBraM_CrossSubject" 
+  layer_to_extract: 11
+  batch_size: 256
+
+sae_architecture:
+  source_exp_name: "SAE_CrossSubject_MonoSem_v1.3"
+  model_type: "HardRoutedPartition"  
+  expansion_factor: 4
+  k_sub: 8                   # UPDATED to match your v2 training
+  k_univ: 64                 # UPDATED to match your v2 training
+  num_subject_dims: 400              
+
+hardware:
+  device: "cuda"
+  num_workers: 4
+  pin_memory: true

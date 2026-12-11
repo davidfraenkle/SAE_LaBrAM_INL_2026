@@ -1,0 +1,30 @@
+# Python bytecode & cache
+__pycache__/
+*.pyc
+
+# Local environments & OS clutter
+.venv/
+.DS_Store
+
+# Datasets & Heavy Binaries
+data/
+*.npy
+*.h5
+*.mat
+*.pkl
+*.tex
+
+# Model Weights & Logs
+*.log
+*.pth
+
+# Explicitly ignored source references
+ref/
+requirements.in
+checkpoints/
+
+.local_cache/
+wandb/
+
+# Editor-specific folders
+.vscode/

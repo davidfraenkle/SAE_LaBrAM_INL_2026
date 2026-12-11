@@ -1,0 +1,29 @@
+experiment:
+  name: "Eval_CrossSubject"
+  project: "INL-SAE"
+  type: "cross-subject"
+  dataset_type: "test"             # Evaluate strictly on unseen data
+  eval_samples: 4096               # Max activations to hook for metric calculation
+  train_version: "v1"     # Must match the version string used during SAE training
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints"
+  subject_prefix: "EC"
+  split_type: "N-2-1-1"
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+base_model:
+  pretrained_path: "./pretrained_models/labram-base.pth"
+  source_exp_name: "LaBraM_CrossSubject"
+  layer_to_extract: 11
+  batch_size: 128
+
+sae_architecture:
+  source_exp_name: "SAE_CrossSubject"
+  model_type: "AnthropicTopK"
+  expansion_factor: 4
+  top_k_final: 32
+
+hardware:
+  device: "cuda"

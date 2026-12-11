@@ -1,0 +1,35 @@
+experiment:
+  name: "LaBraM_CrossSubject"
+  project: "INL-SAE"
+  type: "cross-subject"             
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints"
+  subject_prefix: "EC"
+  split_type: "N-2-1-1"
+  
+  #split_ratios: [0.8, 0.1, 0.1] 
+  
+  # Structural Matrix Grouping: Train AND Validate exclusively on 1-10
+  train_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  val_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  test_subjects: [] # Leave empty or point to 1-10 if you want to run a test pass
+  
+  # Gatekeeper List: Forces the manager to download and prep all 12
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+base_model:
+  pretrained_path: "./pretrained_models/labram-base.pth"
+
+hyperparameters:
+  batch_size: 256                   
+  accumulate_grad_batches: 4       
+  max_epochs: 50
+  max_lr: 0.0001
+
+hardware:
+  device: "cuda"
+  num_workers: 4
+  accelerator: "gpu"
+  devices: [0]

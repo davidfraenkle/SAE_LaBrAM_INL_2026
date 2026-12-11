@@ -1,0 +1,34 @@
+experiment:
+  name: "CrossSubject_LaBraM_LinearProbe"
+  project: "INL-SAE"
+  type: "cross-subject"             
+
+data:
+  dataset_name: "AJILE12"
+  checkpoints_root: "./checkpoints"
+  subject_prefix: "EC"
+  split_type: "N-1-1"
+  
+  # Crucial: This defines the fallback split for auto-preprocessing 
+  # if no explicit session lists are provided for a subject.
+  split_ratios: [0.8, 0.1, 0.1] 
+  
+  # Structural Matrix Grouping
+  train_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  val_subjects: [11]
+  test_subjects: [12]
+  
+  # For cross-subject pipelines, the manager needs the flat list of 
+  # all subjects it is responsible for managing.
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+hyperparameters:
+  batch_size: 4096
+  max_epochs: 50
+  max_lr: 0.0004
+  
+hardware:
+  device: "cuda"
+  num_workers: 4
+  accelerator: "gpu"
+  devices: [0]
